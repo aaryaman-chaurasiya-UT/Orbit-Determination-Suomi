@@ -40,12 +40,12 @@ def calc_d3s(f1, f3, g1, g3): #calculates the d3
     d3=f1/(f1*g3-g1*f3)
     return d3
 
-def mog(ra, dec): #runs the mog code using an input file
+def mog(ra, dec, flag=None): #runs the mog code; ra and dec are lists of three values in radians
     k=0.0172020989484
 
     ut_date_time1='2025 06 23 07:34:00'
     ut_date_time2='2025 07 08 03:08:05'
-    ut_date_time3='2025 07 09 06:00:00'
+    ut_date_time3='2025 07 13 07:06:10'
 
     ra1=ra[0]
     dec1=dec[0]
@@ -107,7 +107,8 @@ def mog(ra, dec): #runs the mog code using an input file
     i=0
     rho_difference=0
 
-    flag=int(input('For 3rd term-> 0, 4th term-> 1, function-> 2: ')) #asks the user which method they want for f&g functions (3 term, 4 term, function)
+    if flag is None:
+        flag=int(input('For 3rd term-> 0, 4th term-> 1, function-> 2: ')) #asks the user which method they want for f&g functions (3 term, 4 term, function)
 
     while np.abs(rho2-rho2_place)>1e-12 and i<1000 and np.abs(rho2-rho2_place)>rho_difference:
         rho2_place=rho2
@@ -151,12 +152,14 @@ def mog(ra, dec): #runs the mog code using an input file
 
     return (r2_ecliptic, r2_dot_ecliptic, t2)
 
-ra=[]
-dec=[]
+if __name__=='__main__':
+    #the three observations in Observation/1942ECMOGGED.txt, in radians (same values as Observation/MonteCarlo.py)
+    ra=[5.245994310361089, 5.187812305304815, 5.163737669935118]
+    dec=[0.33809112309958933, 0.3395882277468556, 0.3328216831996098]
 
-mog_output=mog(ra,dec)
+    mog_output=mog(ra,dec)
 
-orbital_elements=get_baby_od(mog_output[0], mog_output[1],mog_output[2])
+    orbital_elements=get_baby_od(mog_output[0], mog_output[1],mog_output[2])
 
 
 

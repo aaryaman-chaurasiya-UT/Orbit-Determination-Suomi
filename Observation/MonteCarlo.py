@@ -1,7 +1,10 @@
 import numpy as np
 import matplotlib.pyplot as plt
 from scipy import stats
+import os
+import sys
 import odlib_chaurasiya as od
+sys.path.append(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'Algorithm')) #the orbit code is in the Algorithm folder
 import mog_mcmc as mg
 import baby_od as bo
 
@@ -30,7 +33,7 @@ mog_output = []
 for i in range(n_iterations):
     ras = np.random.normal(raList, raSD)
     decs = np.random.normal(decList, decSD)
-    mog_output = mg.mog(ras, decs)
+    mog_output = bo.get_baby_od(*mg.mog(ras, decs, flag=2)) #2 = closed-form f and g functions
     if mog_output[0] < 0:
         continue
     # a.append(orbital_elements[0])
